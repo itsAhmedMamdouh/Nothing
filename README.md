@@ -1,38 +1,62 @@
-# N Keyboard
+# N Keyboard — Community Revival Fork
 
-## [Download from the latest GitHub Release](https://github.com/quartz270/nth-kbd/releases/latest)
+> **Modified fork notice:** This is a modified fork of
+> [arunk140/nth-kbd](https://github.com/arunk140/nth-kbd), which is built over
+> [FUTO Keyboard](https://gitlab.futo.org/keyboard/latinime). It is not the
+> original project and is not affiliated with Nothing or FUTO. All original
+> work belongs to its respective authors; this fork exists to revive
+> maintenance after the last upstream release (v0.0.8, November 2024).
 
----
+An Android keyboard app themed heavily for Nothing devices, based on the
+privacy-focused FUTO Keyboard (itself a fork of AOSP LatinIME).
 
-![Screenshot_20240907-021850](https://github.com/user-attachments/assets/6c76aace-ea82-4c84-a981-69f109a8372d)
+![Screenshot](https://github.com/user-attachments/assets/6c76aace-ea82-4c84-a981-69f109a8372d)
+![Screenshot](https://github.com/user-attachments/assets/8e07a845-793c-4a21-a564-23b7f82e5c79)
 
-![Screenshot_20240907-021921](https://github.com/user-attachments/assets/8e07a845-793c-4a21-a564-23b7f82e5c79)
+## Features inherited from the original project
 
-- Added Translation Panel
-- Added More ASCII Emojis
-- Updated font
-- Added themes - Dark, Light, Dynamic
+- Nothing-style themes: Dark, Light, and Dynamic (follows system dark mode)
+- Translation panel
+- Extra ASCII emoticons
+- Updated font with wider language/character support
+- Offline, privacy-focused typing inherited from FUTO Keyboard
 
----
-# built over FUTO Keyboard
+## Status of this fork
 
-The goal is to make a good keyboard that doesn't spy on users. This repository is a fork of [LatinIME (the Android Open-Source Keyboard)](https://android.googlesource.com/platform/packages/inputmethods/LatinIME).
+Revival in progress. The plan, in order:
 
-The code is licensed under the [FUTO Source First License 1.0](LICENSE.md).
+1. Prove the current code still builds (automated CI build on every change).
+2. Update the build toolchain and Android target SDK.
+3. Merge upstream FUTO Keyboard improvements while keeping the Nothing
+   themes, translation panel, and ASCII emoticons.
+4. Publish the first revival release once the APK is tested on a real device.
 
-Check out the [FUTO Keyboard Wiki](https://gitlab.futo.org/alex/keyboard-wiki/-/wikis/FUTO-Keyboard)
-
+See [ROADMAP.md](ROADMAP.md) for details. No new release is published yet —
+please do not treat CI artifacts as stable releases.
 
 ## Building
 
-When cloning the repository, you must perform a recursive clone to fetch all dependencies:
-```
-git clone --recursive https://gitlab.futo.org/keyboard/latinime.git
+Clone with submodules (required for the voice-input models):
+
+```bash
+git clone --recursive https://github.com/itsAhmedMamdouh/nth-kbd.git
+cd nth-kbd
+./gradlew assembleStableDebug
 ```
 
-You can also initialize this way if you forgot to specify the recursive clone:
-```
+If you already cloned without submodules:
+
+```bash
 git submodule update --init --recursive
 ```
 
-You can then open the project in Android Studio and build it that way.
+You can also open the project in Android Studio and build it from there.
+Requires JDK 17.
+
+## License
+
+This project is licensed under the
+[FUTO Source First License 1.0-kb](LICENSE.md). In short: you may use,
+modify, and redistribute it **free of charge for non-commercial purposes
+only**; you must keep the license/copyright notices and FUTO's payment
+functionality intact, and clearly state that your copy is modified.
