@@ -39,8 +39,8 @@ please do not treat CI artifacts as stable releases.
 Clone with submodules (required for the voice-input models):
 
 ```bash
-git clone --recursive https://github.com/itsAhmedMamdouh/nth-kbd.git
-cd nth-kbd
+git clone --recursive https://github.com/itsAhmedMamdouh/Nothing.git
+cd Nothing
 ./gradlew assembleStableDebug
 ```
 
